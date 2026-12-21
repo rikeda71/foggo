@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -38,5 +39,6 @@ func (w *Writer) Write(code string, baseFileName string) error {
 }
 
 func (w *Writer) createFileName(baseFileName string) string {
-	return strings.Replace(baseFileName, ".go", "_gen.go", 1)
+	dir, name := filepath.Split(baseFileName)
+	return dir + strings.Replace(name, ".go", "_gen.go", 1)
 }
