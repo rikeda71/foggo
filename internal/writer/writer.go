@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -29,8 +30,12 @@ func (w *Writer) Write(code string, baseFileName string) error {
 	}
 
 	_, err = f.Write([]byte(code))
+	closeErr := f.Close()
 	if err != nil {
 		return err
+	}
+	if closeErr != nil {
+		return closeErr
 	}
 
 	w.logger.Printf("success to write functional option pattern code to %s", fn)
@@ -38,5 +43,6 @@ func (w *Writer) Write(code string, baseFileName string) error {
 }
 
 func (w *Writer) createFileName(baseFileName string) string {
-	return strings.Replace(baseFileName, ".go", "_gen.go", 1)
+	dir, name := filepath.Split(baseFileName)
+	return dir + strings.Replace(name, ".go", "_gen.go", 1)
 }
