@@ -30,8 +30,12 @@ func (w *Writer) Write(code string, baseFileName string) error {
 	}
 
 	_, err = f.Write([]byte(code))
+	closeErr := f.Close()
 	if err != nil {
 		return err
+	}
+	if closeErr != nil {
+		return closeErr
 	}
 
 	w.logger.Printf("success to write functional option pattern code to %s", fn)
